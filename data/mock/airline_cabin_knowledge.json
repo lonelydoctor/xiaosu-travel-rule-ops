@@ -1,0 +1,149 @@
+[
+  {
+    "airline": "南方航空",
+    "aliases": ["中国南方航空", "China Southern", "CZ"],
+    "mappingBasis": "industry_reference_with_official_entry",
+    "sourceIds": ["src-cz-fare-2026"],
+    "confidence": 0.62,
+    "humanReviewRequired": true,
+    "sourceNotes": [
+      "南航官方入口可确认客票规则栏目，但完整 RBD 与退改费率需实时查询。",
+      "此映射用于物理舱位风险分层，高风险报销需负责人确认。"
+    ],
+    "classes": {
+      "basic_economy": ["N", "R", "T"],
+      "economy": ["Y", "B", "M", "H", "K", "L", "Q", "E", "V", "Z"],
+      "premium_economy": ["W", "S"],
+      "business": ["J", "C", "D", "I"],
+      "first": ["F", "A"]
+    }
+  },
+  {
+    "airline": "中国国航",
+    "aliases": ["Air China", "CA"],
+    "mappingBasis": "industry_reference",
+    "sourceIds": ["src-ca-fare-candidate"],
+    "confidence": 0.55,
+    "humanReviewRequired": true,
+    "sourceNotes": ["官方静态页面未确认完整 RBD，需航司/API/人工复核。"],
+    "classes": {
+      "basic_economy": ["N", "T"],
+      "economy": ["Y", "B", "M", "H", "K", "L", "Q", "G", "V"],
+      "premium_economy": ["W"],
+      "business": ["J", "C", "D", "Z", "I"],
+      "first": ["F", "A", "P"]
+    }
+  },
+  {
+    "airline": "东方航空",
+    "aliases": ["China Eastern", "MU"],
+    "mappingBasis": "industry_reference",
+    "sourceIds": ["src-mu-fare-candidate"],
+    "confidence": 0.55,
+    "humanReviewRequired": true,
+    "sourceNotes": ["官方静态页面未确认完整 RBD，需航司/API/人工复核。"],
+    "classes": {
+      "basic_economy": ["N", "R"],
+      "economy": ["Y", "B", "M", "E", "H", "K", "L", "Q", "V"],
+      "premium_economy": ["W"],
+      "business": ["J", "C", "D", "I"],
+      "first": ["F", "A"]
+    }
+  },
+  {
+    "airline": "深圳航空",
+    "aliases": ["Shenzhen Airlines", "ZH"],
+    "mappingBasis": "industry_reference",
+    "sourceIds": ["src-zh-fare-candidate"],
+    "confidence": 0.55,
+    "humanReviewRequired": true,
+    "sourceNotes": ["官方页面读取不稳定，需航司/API/人工复核。"],
+    "classes": {
+      "basic_economy": ["N", "T"],
+      "economy": ["Y", "B", "M", "H", "K", "L", "Q", "V"],
+      "premium_economy": ["W"],
+      "business": ["J", "C", "D", "I"],
+      "first": ["F", "A"]
+    }
+  },
+  {
+    "airline": "海南航空",
+    "aliases": ["Hainan Airlines", "HU"],
+    "mappingBasis": "official_rules_plus_live_fare",
+    "sourceIds": ["src-hu-domestic-ticket-rules"],
+    "confidence": 0.78,
+    "humanReviewRequired": true,
+    "sourceNotes": ["国内客票使用条件可确认退改签框架，但逐 RBD 费率仍需按客票实时读取。"],
+    "classes": {
+      "basic_economy": ["N", "T", "R"],
+      "economy": ["Y", "B", "H", "K", "L", "M", "Q", "X", "V"],
+      "premium_economy": ["W"],
+      "business": ["C", "D", "I", "J"],
+      "first": ["F", "A"]
+    }
+  },
+  {
+    "airline": "Singapore Airlines",
+    "aliases": ["新加坡航空", "SQ"],
+    "mappingBasis": "official_fare_type_table",
+    "sourceIds": ["src-sq-fare-types"],
+    "confidence": 0.95,
+    "humanReviewRequired": false,
+    "sourceNotes": ["官方 fare type 页面列明 booking class/RBD 与 fare type。"],
+    "classes": {
+      "basic_economy": [],
+      "economy": ["Y", "B", "E", "M", "H", "W", "Q", "N", "V", "K"],
+      "premium_economy": ["S", "T", "P", "L", "R"],
+      "business": ["Z", "C", "J", "U", "D"],
+      "first": ["A", "F"]
+    }
+  },
+  {
+    "airline": "United Airlines",
+    "aliases": ["美国联合航空", "United", "UA"],
+    "mappingBasis": "official_basic_economy_plus_contract",
+    "sourceIds": ["src-ua-basic-economy", "src-ua-contract"],
+    "confidence": 0.72,
+    "humanReviewRequired": true,
+    "sourceNotes": ["Basic Economy 和运输合同可确认高层规则，完整 RBD 仍需 fare rule。"],
+    "classes": {
+      "basic_economy": ["N"],
+      "economy": ["Y", "B", "M", "E", "U", "H", "Q", "V", "W", "S", "T", "L", "K", "G"],
+      "premium_economy": ["O", "A", "R"],
+      "business": ["J", "C", "D", "Z", "P"],
+      "first": ["F"]
+    }
+  },
+  {
+    "airline": "American Airlines",
+    "aliases": ["美国航空", "AA"],
+    "mappingBasis": "official_basic_economy_plus_conditions",
+    "sourceIds": ["src-aa-basic-economy", "src-aa-conditions"],
+    "confidence": 0.72,
+    "humanReviewRequired": true,
+    "sourceNotes": ["Basic Economy 和运输条件可确认高层规则，完整 RBD 仍需 fare rule。"],
+    "classes": {
+      "basic_economy": ["B"],
+      "economy": ["Y", "H", "K", "M", "L", "V", "G", "S", "N", "Q", "O"],
+      "premium_economy": ["W", "P"],
+      "business": ["J", "C", "D", "R", "I"],
+      "first": ["F", "A"]
+    }
+  },
+  {
+    "airline": "British Airways",
+    "aliases": ["英国航空", "BA"],
+    "mappingBasis": "official_conditions_plus_industry_reference",
+    "sourceIds": ["src-ba-conditions"],
+    "confidence": 0.68,
+    "humanReviewRequired": true,
+    "sourceNotes": ["运输条件可确认退改边界；完整 RBD 需 fare rule。"],
+    "classes": {
+      "basic_economy": ["O", "Q"],
+      "economy": ["Y", "B", "H", "K", "M", "L", "V", "S", "N"],
+      "premium_economy": ["W", "E", "T"],
+      "business": ["J", "C", "D", "R", "I"],
+      "first": ["F", "A"]
+    }
+  }
+]

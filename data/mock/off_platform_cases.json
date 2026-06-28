@@ -1,0 +1,16 @@
+[
+  {
+    "id": "off-platform-soldout-nanshan",
+    "exceptionReason": "协议酒店满房且平台合规库存不可订",
+    "triggerKeywords": ["平台外", "散订", "协议满房", "自己订", "系统故障"],
+    "requiredItems": [
+      "例外原因",
+      "审批记录",
+      "平台/TMC不可用证明",
+      "同日比价截图",
+      "订单",
+      "付款凭证",
+      "发票"
+    ]
+  }
+]

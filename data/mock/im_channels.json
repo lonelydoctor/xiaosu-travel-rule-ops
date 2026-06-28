@@ -1,0 +1,62 @@
+[
+  {
+    "id": "wecom",
+    "name": "企微差旅规则助手",
+    "provider": "企业微信",
+    "status": "sandbox_ready",
+    "entryPoint": "员工私聊机器人、财务审批群、差旅公告群",
+    "supportedActions": [
+      "自然语言查询舱位、酒店差标和航班异常材料",
+      "上传客票、酒店发票、航延证明等附件后触发材料核验",
+      "把缺件清单和负责人确认项回写到 OA 服务单"
+    ],
+    "messageTemplate": "当前舱位能报销吗？附件：电子客票行程单、酒店发票、航班取消通知。",
+    "callbackPath": "/api/im/webhook",
+    "ownerRole": "企业微信管理员 / 财务共享中心",
+    "securityNotes": [
+      "可信 IP、回调签名和消息加解密",
+      "员工身份通过企业微信 userId 映射 OA 员工档案",
+      "群聊回复默认隐藏票据明细"
+    ]
+  },
+  {
+    "id": "feishu",
+    "name": "飞书差旅问答与审批卡片",
+    "provider": "飞书",
+    "status": "sandbox_ready",
+    "entryPoint": "飞书机器人、审批卡片、知识库快捷入口",
+    "supportedActions": [
+      "在飞书会话中询问公司差旅制度和外部规则变化",
+      "把核验结果以交互卡片形式推送给员工和财务",
+      "将确认后的规则更新同步到飞书知识库"
+    ],
+    "messageTemplate": "万豪万枫深圳南山店 720 元/晚是否超差标？需要谁确认？",
+    "callbackPath": "/api/im/webhook",
+    "ownerRole": "飞书管理员 / 行政制度负责人",
+    "securityNotes": [
+      "通过 app_ticket、tenant_access_token 和事件订阅校验租户身份",
+      "审批卡片展示摘要和待办状态",
+      "知识库写入必须经过负责人确认"
+    ]
+  },
+  {
+    "id": "dingtalk",
+    "name": "钉钉报销材料提醒助手",
+    "provider": "钉钉",
+    "status": "sandbox_ready",
+    "entryPoint": "钉钉机器人、宜搭/OA 审批单、财务群",
+    "supportedActions": [
+      "员工在钉钉上传票据后获取缺件提醒",
+      "财务在审批群中查询费用是否符合企业政策",
+      "把待确认项推送给差旅管理员和客服负责人"
+    ],
+    "messageTemplate": "航班取消后补住酒店和打车费还缺哪些材料？",
+    "callbackPath": "/api/im/webhook",
+    "ownerRole": "钉钉管理员 / 费用审核负责人",
+    "securityNotes": [
+      "使用钉钉机器人签名和企业应用免登身份",
+      "附件解析结果写入 OA 服务单",
+      "群聊回复默认脱敏金额和票号"
+    ]
+  }
+]

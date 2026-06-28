@@ -1,0 +1,36 @@
+[
+  {
+    "id": "contracted-hotel-available-001",
+    "domain": "hotel",
+    "title": "协议酒店可订且不超标时优先推荐",
+    "ruleText": "协议酒店有标准房且含税总价不超过政策上限时，应优先排序并默认推荐。",
+    "conditions": ["协议酒店可订", "标准房", "含税总价不超标"],
+    "exceptions": ["明显远离办事地点导致总成本更高时，可比较房费+交通+时间成本"],
+    "requiredDocuments": ["协议价截图", "房型", "取消政策", "办事地点"],
+    "decisionImpact": "approval",
+    "riskLevel": "low",
+    "humanReviewRequired": false,
+    "effectiveDate": null,
+    "expiryDate": null,
+    "sourceIds": ["src-stanford-lodging", "src-stanford-docs"],
+    "confidence": 0.76,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "contracted-hotel-soldout-001",
+    "domain": "hotel",
+    "title": "协议满房或协议价不可订时允许有证据的替代预订",
+    "ruleText": "协议酒店无房、仅剩高等级房型、协议价不可售或协议价高于公开同条件价格时，可选择同集团/同 tier/相邻商圈替代酒店，并记录供应异常。",
+    "conditions": ["协议满房", "协议价不可订", "平台价格倒挂", "临时延住"],
+    "exceptions": ["存在政策内低价选项但员工未选择时，按较低价或政策上限报销"],
+    "requiredDocuments": ["平台无房截图", "协议价不可订截图", "同日比价", "审批说明"],
+    "decisionImpact": "reimbursement",
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "effectiveDate": null,
+    "expiryDate": null,
+    "sourceIds": ["src-stanford-lodging", "src-stanford-docs"],
+    "confidence": 0.78,
+    "lastReviewedAt": "2026-06-27"
+  }
+]

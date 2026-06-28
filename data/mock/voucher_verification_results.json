@@ -1,0 +1,35 @@
+[
+  {
+    "id": "voucher-etk-001",
+    "voucherNo": "ETK2026062703152",
+    "documentName": "电子客票行程单.pdf",
+    "status": "verified",
+    "amountMatched": true,
+    "dateMatched": true,
+    "originalFilePreserved": true,
+    "reason": "票据号、航班号、日期和 OA 费用行一致，已保存原始电子凭证。",
+    "nextAction": "可写回 OA 费用行附件说明"
+  },
+  {
+    "id": "voucher-hotel-001",
+    "voucherNo": "HOTEL202606270568",
+    "documentName": "万豪万枫住宿发票.pdf",
+    "status": "verified",
+    "amountMatched": true,
+    "dateMatched": true,
+    "originalFilePreserved": true,
+    "reason": "住宿发票金额、入住日期和酒店名称与服务单一致。",
+    "nextAction": "保留品牌等级和价格截图"
+  },
+  {
+    "id": "voucher-taxi-001",
+    "voucherNo": "TAXI20260627148",
+    "documentName": "打车发票.pdf",
+    "status": "needs_check",
+    "amountMatched": true,
+    "dateMatched": true,
+    "originalFilePreserved": false,
+    "reason": "用车时间与航班异常相关，但缺少原始电子发票归档状态。",
+    "nextAction": "补充原始电子发票文件并关联航班取消证明"
+  }
+]

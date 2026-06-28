@@ -1,0 +1,12 @@
+{
+  "monthly_travel_policy_questions": 10000,
+  "assisted_contact_ratio": 0.25,
+  "reduced_assisted_contacts_ratio": 0.3,
+  "avg_assisted_contact_cost_rmb": 50,
+  "monthly_expense_claims": 2000,
+  "exception_claim_ratio": 0.08,
+  "reduced_rework_ratio": 0.35,
+  "avg_rework_cost_rmb": 80,
+  "knowledge_ops_hours_per_month": 80,
+  "avg_hourly_cost_rmb": 120
+}

@@ -1,0 +1,29 @@
+# local env files
+.env
+.env.local
+.env.*.local
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.vercel/
+*.tsbuildinfo
+
+# local tooling artifacts
+.playwright-mcp/
+outputs/
+artifacts/
+judge-*.png
+findings.md
+progress.md
+task_plan.md
+
+# system and logs
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "airline_cabin_mapping",
+    "knowledgeDomain": "航空公司字母子舱位与物理舱位映射",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/airline_cabin_knowledge.json"],
+    "decisionLogic": ["evaluateCabinPolicy"],
+    "ui": ["/verify", "/rules", "/watchlist"],
+    "tests": ["M/C/F/W 舱位映射和风险差异"],
+    "primarySourceIds": ["src-cz-fare-2026", "src-sq-fare-types", "src-hu-domestic-ticket-rules"],
+    "remainingRisk": "国内航司完整 RBD 非公开，CZ/CA/MU/ZH 需 live fare rule 或人工确认。"
+  },
+  {
+    "id": "same_cabin_fare_rules",
+    "knowledgeDomain": "同一物理舱位内子舱位升降和退改签规则",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/airline_fare_rules.json"],
+    "decisionLogic": ["evaluateCabinPolicy"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["同物理经济舱内改签价差不等同违规升舱"],
+    "primarySourceIds": ["src-hu-domestic-ticket-rules", "src-sq-fare-types", "src-ua-basic-economy"],
+    "remainingRisk": "具体退改费率依赖出票日期、fare basis 和销售渠道。"
+  },
+  {
+    "id": "fuel_surcharge",
+    "knowledgeDomain": "燃油附加费",
+    "coverageStatus": "needs_live_api",
+    "dataFiles": ["data/knowledge/airline_fee_rules.json"],
+    "decisionLogic": ["evaluateAirlineFeePolicy"],
+    "ui": ["/verify", "/rules", "/watchlist"],
+    "tests": ["燃油附加费规则能被加载并出现在费用说明中"],
+    "primarySourceIds": ["src-hu-domestic-ticket-rules", "src-ana-fare-rules", "src-caac-eit"],
+    "remainingRisk": "国内当前金额、儿童/婴儿差异和生效日期必须通过出票报价或航司公告确认。"
+  },
+  {
+    "id": "airport_terminal_counter",
+    "knowledgeDomain": "航站楼和值机柜台变化",
+    "coverageStatus": "needs_live_api",
+    "dataFiles": ["data/knowledge/airport_operations_rules.json"],
+    "decisionLogic": ["evaluateAirportOperationImpact"],
+    "ui": ["/verify", "/watchlist"],
+    "tests": ["航站楼/值机柜台变化触发客服提醒或人工确认"],
+    "primarySourceIds": ["src-pek-departure-guide", "src-shanghai-airport-cutoff", "src-shenzhen-airlines-counter", "src-tfu-passenger-guide"],
+    "remainingRisk": "登机口、柜台、航班状态和临时公告不能静态写死。"
+  },
+  {
+    "id": "weather_atc_special_handling",
+    "knowledgeDomain": "台风 / 天气 / 空管触发的客票特殊处理",
+    "coverageStatus": "needs_live_api",
+    "dataFiles": ["data/knowledge/disruption_special_handling_rules.json"],
+    "decisionLogic": ["evaluateDisruptionLiability"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["台风/天气/空管触发特殊处理材料清单"],
+    "primarySourceIds": ["src-flight-normal-rule", "src-airchina-typhoon-notice-sample", "src-csair-delay-cancel-faq"],
+    "remainingRisk": "临时公告有效期短，必须按票号、出票日和航班日期实时匹配。"
+  },
+  {
+    "id": "delay_cancel_certificate",
+    "knowledgeDomain": "航班延误 / 取消证明",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/disruption_special_handling_rules.json", "data/knowledge/reimbursement_document_rules.json"],
+    "decisionLogic": ["evaluateDisruptionLiability"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["台风/天气/空管触发特殊处理材料清单"],
+    "primarySourceIds": ["src-airchina-delay-certificate", "src-ceair-delay-certificate", "src-csair-delay-certificate"],
+    "remainingRisk": "证明入口和可查询期限会变，南航动态入口需实时复核。"
+  },
+  {
+    "id": "carrier_vs_noncarrier_liability",
+    "knowledgeDomain": "航司原因 vs 非航司原因导致的食宿承担",
+    "coverageStatus": "complete",
+    "dataFiles": ["data/knowledge/disruption_liability_rules.json"],
+    "decisionLogic": ["evaluateDisruptionLiability"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["航司原因 vs 非航司原因的食宿承担差异"],
+    "primarySourceIds": ["src-flight-normal-rule", "src-airchina-irregular", "src-csair-delay-cancel-faq", "src-ceair-coc"],
+    "remainingRisk": "具体原因仍需航司最终证明或运行原因代码。"
+  },
+  {
+    "id": "hotel_brand_tier",
+    "knowledgeDomain": "酒店集团子品牌等级",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/hotel_brand_knowledge.json"],
+    "decisionLogic": ["evaluateHotelPolicy"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["酒店子品牌等级判断"],
+    "primarySourceIds": ["src-marriott-brand-2026", "src-hilton-brands", "src-hworld-20f-2025", "src-atour-20f-2025"],
+    "remainingRisk": "部分国内集团品牌需按门店房价和最新集团物料复核。"
+  },
+  {
+    "id": "hotel_over_cap_exception",
+    "knowledgeDomain": "展会 / 旺季 / 城市价格导致酒店超差标",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/hotel_exception_rules.json"],
+    "decisionLogic": ["evaluateHotelExceptionPolicy"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["展会/旺季导致酒店超标进入特殊申请"],
+    "primarySourceIds": ["src-stanford-lodging", "src-stanford-docs"],
+    "remainingRisk": "展会日历和城市市场价需实时采集。"
+  },
+  {
+    "id": "contracted_hotel_inventory",
+    "knowledgeDomain": "协议酒店价格 / 房态异常",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/contracted_hotel_rules.json"],
+    "decisionLogic": ["evaluateContractedHotelPolicy"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["协议满房进入特殊申请"],
+    "primarySourceIds": ["src-stanford-lodging", "src-stanford-docs"],
+    "remainingRisk": "协议价、房态、缓存和供应商异常必须连接 TMC/酒店库存源。"
+  },
+  {
+    "id": "off_platform_booking",
+    "knowledgeDomain": "平台外散订补救合规",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/off_platform_booking_rules.json", "data/knowledge/reimbursement_document_rules.json"],
+    "decisionLogic": ["evaluateOffPlatformBookingPolicy"],
+    "ui": ["/verify", "/rules"],
+    "tests": ["平台外散订必须补充材料"],
+    "primarySourceIds": ["src-ftr-ets", "src-stanford-docs", "src-stanford-lodging", "src-mof-evoucher"],
+    "remainingRisk": "散订是否允许属于企业内控制度，需配置化。"
+  },
+  {
+    "id": "international_expense",
+    "knowledgeDomain": "国际差旅汇率 / 海外票据 / 垫付报销",
+    "coverageStatus": "partial",
+    "dataFiles": ["data/knowledge/international_expense_rules.json", "data/knowledge/reimbursement_document_rules.json"],
+    "decisionLogic": ["evaluateInternationalExpensePolicy"],
+    "ui": ["/verify", "/rules", "/watchlist"],
+    "tests": ["国际差旅汇率和海外票据进入人工复核或按企业配置计算"],
+    "primarySourceIds": ["src-chinatax-deduction-voucher", "src-safe-rmb-mid", "src-chinamoney-mid", "src-boc-fx"],
+    "remainingRisk": "汇率日期和来源必须按企业制度配置；海外税务抵扣需财税复核。"
+  }
+]

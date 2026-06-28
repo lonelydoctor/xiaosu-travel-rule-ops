@@ -1,0 +1,13 @@
+[
+  {
+    "id": "intl-receipt-sin-hotel",
+    "documentName": "海外 hotel receipt.pdf",
+    "merchant": "Singapore Business Hotel",
+    "country": "Singapore",
+    "currency": "SGD",
+    "amount": 320,
+    "taxAmount": 28.8,
+    "serviceDate": "2026-06-26",
+    "paymentMethod": "Corporate credit card"
+  }
+]

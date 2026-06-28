@@ -1,0 +1,78 @@
+{
+  "tenantName": "启明智能科技有限公司",
+  "moduleName": "OA 内嵌差旅规则核验",
+  "embeddedUrl": "/oa/workbench/travel-rule-check",
+  "employee": {
+    "id": "emp-10086",
+    "name": "林澈",
+    "level": "L3",
+    "department": "大客户成功部",
+    "costCenter": "CC-SZ-Enterprise-2026",
+    "manager": "周雅"
+  },
+  "expenseClaim": {
+    "id": "OA-EXP-2026-0618",
+    "status": "submitted",
+    "applicantId": "emp-10086",
+    "tripId": "trip-bjsz-202606",
+    "amountRmb": 2496,
+    "currentApprover": "财务审核组",
+    "submittedAt": "2026-06-27T09:40:00+08:00",
+    "lineItems": [
+      {
+        "id": "line-flight-001",
+        "category": "flight",
+        "description": "北京至深圳 CZ3152 机票及改签价差",
+        "amountRmb": 1280,
+        "invoiceNo": "ETK2026062703152"
+      },
+      {
+        "id": "line-hotel-001",
+        "category": "hotel",
+        "description": "深圳万豪万枫南山店住宿",
+        "amountRmb": 568,
+        "invoiceNo": "HOTEL202606270568"
+      },
+      {
+        "id": "line-taxi-001",
+        "category": "taxi",
+        "description": "航班取消后机场至酒店用车",
+        "amountRmb": 148,
+        "invoiceNo": "TAXI20260627148"
+      },
+      {
+        "id": "line-hotel-extend-001",
+        "category": "hotel",
+        "description": "航班异常延住一晚",
+        "amountRmb": 500,
+        "invoiceNo": "HOTEL202606280500"
+      }
+    ]
+  },
+  "connectors": [
+    {
+      "system": "OA",
+      "status": "mock",
+      "lastSyncedAt": "2026-06-27T09:48:00+08:00",
+      "message": "已读取员工、部门、成本中心、单据编号和审批状态"
+    },
+    {
+      "system": "HR",
+      "status": "mock",
+      "lastSyncedAt": "2026-06-27T09:48:00+08:00",
+      "message": "已读取员工职级 L3 与直属负责人"
+    },
+    {
+      "system": "Expense",
+      "status": "mock",
+      "lastSyncedAt": "2026-06-27T09:48:00+08:00",
+      "message": "已读取费用行、票据号和报销金额"
+    },
+    {
+      "system": "KnowledgeBase",
+      "status": "mock",
+      "lastSyncedAt": "2026-06-27T09:48:00+08:00",
+      "message": "已读取公司差旅制度、航司公告和酒店品牌规则"
+    }
+  ]
+}

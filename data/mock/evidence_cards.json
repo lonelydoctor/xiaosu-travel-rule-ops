@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ev-cabin-001",
+    "sourceId": "src-cz-fare-2026",
+    "title": "南航国内客票规则入口",
+    "claim": "南航舱位和退改规则需以官方客票规则或实时 fare rule 为准；当前 M 舱经济舱映射用于风险分层。",
+    "excerpt": "官方入口可用于追踪国内客票规则，但完整 RBD 与退改费率需实时或人工复核。",
+    "url": "https://www.csair.com/mcms/mcmsNewSite/zh/cn/#/ticketorders/order/lvkexuzhi/guonei",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.7,
+    "riskLevel": "medium",
+    "linkedRuleAtomIds": ["ra-cabin-001", "ra-fare-001"]
+  },
+  {
+    "id": "ev-fee-001",
+    "sourceId": "src-ana-fare-rules",
+    "title": "ANA 燃油/保险附加费规则示例",
+    "claim": "燃油附加费与票价规则相关，成人、儿童、占座婴儿可能同额，具体金额按出票日和航线规则读取。",
+    "excerpt": "国际航司示例显示燃油/保险附加费需按票价规则和出票时间处理。",
+    "url": "https://www.ana.co.jp/en/us/plan-book/fare-rules/",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.9,
+    "riskLevel": "medium",
+    "linkedRuleAtomIds": ["ra-fee-001"]
+  },
+  {
+    "id": "ev-airport-001",
+    "sourceId": "src-shenzhen-gate-notice",
+    "title": "深圳机场 T3 登机口编号调整公告",
+    "claim": "T3 登机口编号变化会影响客服提醒和误机归因，但不能替代实时航显。",
+    "excerpt": "深圳机场 T3 登机口编号调整为 301-378，卫星厅 501-583 不变。",
+    "url": "https://www.szairport.com/szairport/zytz/202411/5d990801243d4b6aad640d7b1d674ca7.shtml",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.88,
+    "riskLevel": "high",
+    "linkedRuleAtomIds": ["ra-airport-001"]
+  },
+  {
+    "id": "ev-disruption-001",
+    "sourceId": "src-flight-normal-rule",
+    "title": "航班正常管理规定",
+    "claim": "始发地承运人原因与非承运人原因的食宿承担口径不同；经停和备降场景另有服务要求。",
+    "excerpt": "航班延误或取消后，食宿服务和费用承担应区分原因、地点和航班状态。",
+    "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201608/t20160815_145893.html",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.93,
+    "riskLevel": "high",
+    "linkedRuleAtomIds": ["ra-disruption-001", "ra-liability-001"]
+  },
+  {
+    "id": "ev-proof-001",
+    "sourceId": "src-airchina-delay-certificate",
+    "title": "国航航延证明渠道",
+    "claim": "航班取消/延误证明应作为异常退改、延住和交通费用报销的关键材料之一。",
+    "excerpt": "航司提供航延证明自助渠道，查询期限和字段需按航司当前页面复核。",
+    "url": "https://webresource.airchina.com.cn/zh-CN/content/website/wzwb/hyzm/",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.86,
+    "riskLevel": "high",
+    "linkedRuleAtomIds": ["ra-disruption-001"]
+  },
+  {
+    "id": "ev-hotel-001",
+    "sourceId": "src-marriott-brand-2026",
+    "title": "Marriott Brands",
+    "claim": "万豪集团下属品牌存在 Luxury、Premium、Select 等不同层级，不能只按集团名判断酒店等级。",
+    "excerpt": "Fairfield by Marriott 属于精选服务/value 取向品牌，和全服务豪华品牌不同。",
+    "url": "https://www.marriott.com/marriott-brands.mi",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.84,
+    "riskLevel": "high",
+    "linkedRuleAtomIds": ["ra-hotel-001"]
+  },
+  {
+    "id": "ev-off-platform-001",
+    "sourceId": "src-mof-evoucher",
+    "title": "电子会计凭证报销入账归档要求",
+    "claim": "平台外散订最终仍需满足电子凭证、订单、付款、审批和真实性校验要求。",
+    "excerpt": "电子会计凭证报销入账归档应保存原始电子凭证并防止重复入账。",
+    "url": "https://www.mof.gov.cn/gkml/caizhengwengao/202001wg/wg202004/202007/t20200707_3545393.htm",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.9,
+    "riskLevel": "high",
+    "linkedRuleAtomIds": ["ra-off-platform-001", "ra-reimbursement-001"]
+  },
+  {
+    "id": "ev-international-001",
+    "sourceId": "src-chinatax-deduction-voucher",
+    "title": "企业所得税税前扣除凭证管理办法",
+    "claim": "境外支出可用对方发票、具有发票性质的收款凭证、相关税费缴纳凭证等材料组合证明。",
+    "excerpt": "海外 receipt/invoice/tax invoice 与中国发票不同，报销应保留原币金额、付款和业务真实性证据。",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810765/n3359382/201806/c3730094/content.html",
+    "retrievedAt": "2026-06-27T00:00:00+08:00",
+    "confidence": 0.9,
+    "riskLevel": "high",
+    "linkedRuleAtomIds": ["ra-international-001"]
+  }
+]

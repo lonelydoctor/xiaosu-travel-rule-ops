@@ -1,0 +1,77 @@
+[
+  {
+    "id": "invoice-flight-001",
+    "fileName": "电子客票行程单.pdf",
+    "documentType": "flight_itinerary",
+    "issuer": "中国南方航空",
+    "invoiceNo": "ETK2026062703152",
+    "amountRmb": 1280,
+    "serviceDate": "2026-06-27",
+    "parsedFields": {
+      "airline": "南方航空",
+      "flightNo": "CZ3152",
+      "fareClass": "M",
+      "route": "北京-深圳",
+      "passenger": "林澈"
+    }
+  },
+  {
+    "id": "invoice-hotel-001",
+    "fileName": "万豪万枫住宿发票.pdf",
+    "documentType": "hotel_invoice",
+    "issuer": "深圳万枫酒店管理有限公司",
+    "invoiceNo": "HOTEL202606270568",
+    "amountRmb": 568,
+    "serviceDate": "2026-06-27",
+    "parsedFields": {
+      "hotelName": "万豪万枫深圳南山店",
+      "city": "深圳",
+      "nightlyRateRmb": 568,
+      "checkInDate": "2026-06-27",
+      "brand": "万枫"
+    }
+  },
+  {
+    "id": "invoice-taxi-001",
+    "fileName": "打车发票.pdf",
+    "documentType": "taxi_invoice",
+    "issuer": "深圳市出租汽车电子发票平台",
+    "invoiceNo": "TAXI20260627148",
+    "amountRmb": 148,
+    "serviceDate": "2026-06-27",
+    "parsedFields": {
+      "from": "深圳宝安机场",
+      "to": "深圳南山酒店",
+      "reason": "航班取消后延住",
+      "matchedTrip": true
+    }
+  },
+  {
+    "id": "invoice-delay-proof-001",
+    "fileName": "航班取消证明.pdf",
+    "documentType": "delay_certificate",
+    "issuer": "中国南方航空",
+    "invoiceNo": "PROOF-CZ3152-20260627",
+    "amountRmb": 0,
+    "serviceDate": "2026-06-27",
+    "parsedFields": {
+      "flightNo": "CZ3152",
+      "reason": "台风及空管流量控制",
+      "cancelled": true
+    }
+  },
+  {
+    "id": "invoice-special-notice-001",
+    "fileName": "航司特殊处理公告.pdf",
+    "documentType": "special_handling_notice",
+    "issuer": "中国南方航空",
+    "invoiceNo": "NOTICE-CZ-20260627",
+    "amountRmb": 0,
+    "serviceDate": "2026-06-27",
+    "parsedFields": {
+      "scope": "华南地区台风影响航班",
+      "freeChangeWindow": "2026-06-27 至 2026-06-30",
+      "requiresOriginalTicket": true
+    }
+  }
+]

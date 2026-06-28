@@ -1,0 +1,24 @@
+[
+  {
+    "group": "万豪国际",
+    "brand": "万豪万枫",
+    "normalizedBrand": "Fairfield by Marriott",
+    "tier": "midscale",
+    "city": "深圳",
+    "dailyRateRmb": 568,
+    "cityCapRmb": 600,
+    "allowedByPolicy": true,
+    "evidenceCardIds": ["ev-hotel-001"]
+  },
+  {
+    "group": "希尔顿",
+    "brand": "希尔顿花园",
+    "normalizedBrand": "Hilton Garden Inn",
+    "tier": "upper_midscale",
+    "city": "深圳",
+    "dailyRateRmb": 620,
+    "cityCapRmb": 600,
+    "allowedByPolicy": false,
+    "evidenceCardIds": ["ev-hotel-001"]
+  }
+]

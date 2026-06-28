@@ -1,0 +1,137 @@
+[
+  {
+    "id": "kb-doc-employee-travel-handbook-2026",
+    "document": {
+      "id": "kb-doc-employee-travel-handbook-2026",
+      "fileName": "2026员工商旅出行手册.pdf",
+      "sourceType": "company_policy_pdf",
+      "uploadedBy": "人力行政负责人",
+      "ownerRole": "人力行政与财务共享中心",
+      "uploadedAt": "2026-06-27T10:08:00+08:00"
+    },
+    "parseStatus": "parsed",
+    "affectedKnowledgeAreas": ["审批政策", "报销规则", "员工问答", "客服话术", "智能客服测试"],
+    "confirmationRole": "人力行政与财务共享中心",
+    "ingestionStatus": "ready_to_confirm",
+    "summary": "从员工商旅出行手册中识别出事前审批、平台预订、职级舱位、城市酒店差标、航班异常补救、平台外散订、国际差旅、票据查验和客服回归测试规则。",
+    "extractedRules": [
+      {
+        "id": "parsed-handbook-approval-001",
+        "title": "差旅必须有真实业务目的和审批记录",
+        "domain": "knowledge_base",
+        "ruleText": "员工因客户拜访、项目交付、会议、培训、招聘或公司安排出差，应提交真实业务目的、行程计划和审批记录；紧急出行须在 2 个工作日内补审批。",
+        "effectiveDate": "2026-01-01",
+        "confidence": 0.91,
+        "reviewRequired": true
+      },
+      {
+        "id": "parsed-handbook-platform-001",
+        "title": "平台外散订必须补救合规",
+        "domain": "reimbursement",
+        "ruleText": "机票、酒店、火车和用车原则上通过公司指定平台预订；平台外散订需提交平台不可用、协议满房或价格异常证明、比价、审批、订单、付款和发票。",
+        "effectiveDate": "2026-01-01",
+        "confidence": 0.89,
+        "reviewRequired": true
+      },
+      {
+        "id": "parsed-handbook-agent-test-001",
+        "title": "知识更新后必须生成客服回归测试",
+        "domain": "knowledge_base",
+        "ruleText": "任何差旅政策、航司公告、酒店品牌、票据材料或汇率口径更新后，必须生成误答、漏答、幻觉三类客服 Agent 回归测试；阻断测试未通过不得发布。",
+        "effectiveDate": "2026-01-01",
+        "confidence": 0.9,
+        "reviewRequired": true
+      }
+    ]
+  },
+  {
+    "id": "kb-doc-company-travel-2026",
+    "document": {
+      "id": "kb-doc-company-travel-2026",
+      "fileName": "2026差旅报销制度.pdf",
+      "sourceType": "company_policy_pdf",
+      "uploadedBy": "行政负责人",
+      "ownerRole": "差旅管理员",
+      "uploadedAt": "2026-06-27T10:10:00+08:00"
+    },
+    "parseStatus": "parsed",
+    "affectedKnowledgeAreas": ["审批政策", "报销规则", "企业知识库"],
+    "confirmationRole": "差旅管理员",
+    "ingestionStatus": "ready_to_confirm",
+    "summary": "从制度 PDF 中识别出 L1-L5 国内差旅舱位、深圳酒店差标、航班异常报销材料和特殊申请条件。",
+    "extractedRules": [
+      {
+        "id": "parsed-company-cabin-001",
+        "title": "L1-L5 国内差旅仅允许经济舱",
+        "domain": "airline",
+        "ruleText": "员工 L1-L5 国内差旅仅允许经济舱，公务舱或头等舱需 VP 级审批。",
+        "effectiveDate": "2026-01-01",
+        "confidence": 0.91,
+        "reviewRequired": true
+      },
+      {
+        "id": "parsed-company-hotel-001",
+        "title": "深圳 L3 酒店差标 600 元/晚",
+        "domain": "hotel",
+        "ruleText": "深圳 L3 员工住宿价格不超过 600 元/晚；展会、协议满房或航班异常延住可提交特殊申请。",
+        "effectiveDate": "2026-01-01",
+        "confidence": 0.89,
+        "reviewRequired": true
+      }
+    ]
+  },
+  {
+    "id": "kb-doc-airline-special-2026",
+    "document": {
+      "id": "kb-doc-airline-special-2026",
+      "fileName": "南航台风特殊退改公告.pdf",
+      "sourceType": "airline_notice_pdf",
+      "uploadedBy": "客服运营",
+      "ownerRole": "客服负责人",
+      "uploadedAt": "2026-06-27T10:12:00+08:00"
+    },
+    "parseStatus": "parsed",
+    "affectedKnowledgeAreas": ["客服话术", "航变材料", "智能客服测试"],
+    "confirmationRole": "客服负责人",
+    "ingestionStatus": "ready_to_confirm",
+    "summary": "从航司公告中识别出受台风影响航班的免费改期窗口、原票限制和证明材料要求。",
+    "extractedRules": [
+      {
+        "id": "parsed-airline-notice-001",
+        "title": "台风影响航班优先走航司特殊处理",
+        "domain": "disruption",
+        "ruleText": "台风、暴雨或空管导致航班取消时，应优先引导员工通过航司特殊处理入口改签，并保留公告和取消证明。",
+        "effectiveDate": "2026-06-27",
+        "confidence": 0.86,
+        "reviewRequired": true
+      }
+    ]
+  },
+  {
+    "id": "kb-doc-hotel-brand-2026",
+    "document": {
+      "id": "kb-doc-hotel-brand-2026",
+      "fileName": "酒店集团品牌等级说明.pdf",
+      "sourceType": "hotel_brand_pdf",
+      "uploadedBy": "行政专员",
+      "ownerRole": "差旅管理员",
+      "uploadedAt": "2026-06-27T10:14:00+08:00"
+    },
+    "parseStatus": "needs_review",
+    "affectedKnowledgeAreas": ["酒店品牌", "审批政策"],
+    "confirmationRole": "差旅管理员",
+    "ingestionStatus": "needs_more_context",
+    "summary": "已识别万枫、希尔顿花园等子品牌定位，但城市价格样本不足，需要负责人补充深圳、上海、北京均价来源。",
+    "extractedRules": [
+      {
+        "id": "parsed-hotel-brand-001",
+        "title": "酒店按子品牌和城市价格判断",
+        "domain": "hotel",
+        "ruleText": "不得仅因集团名包含万豪或希尔顿就判定为豪华酒店，应按子品牌定位、城市差标和入住日价格综合判断。",
+        "effectiveDate": "2026-01-01",
+        "confidence": 0.78,
+        "reviewRequired": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "off-platform-default-001",
+    "domain": "reimbursement",
+    "title": "平台外散订默认进入补救合规流程",
+    "ruleText": "企业应默认通过指定差旅平台/TMC/审批流预订；平台外散订仅在协议满房、系统故障、紧急改签、航班异常延住、目的地临时管制等有证据场景下进入报销流程。",
+    "conditions": ["平台外预订", "员工申请报销"],
+    "exceptions": ["无例外原因、无审批或无比价证明时不得自动通过"],
+    "requiredDocuments": ["例外原因", "审批记录", "平台/TMC不可用证明", "订单", "付款凭证", "沟通记录"],
+    "decisionImpact": "reimbursement",
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "effectiveDate": null,
+    "expiryDate": null,
+    "sourceIds": ["src-ftr-ets", "src-stanford-docs"],
+    "confidence": 0.76,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  },
+  {
+    "id": "off-platform-soldout-001",
+    "domain": "reimbursement",
+    "title": "协议/合规库存满房后的散订补救材料",
+    "ruleText": "协议房、会议房或平台合规库存满房时，可散订同区域合理替代；若存在政策内低价选项，仅按低价或上限报销。",
+    "conditions": ["协议满房", "平台合规库存无房", "紧急住宿"],
+    "exceptions": ["员工未保留查询截图时需人工复核或补件"],
+    "requiredDocuments": ["平台无房截图", "满房证明", "同日比价截图", "业务说明", "发票和付款凭证"],
+    "decisionImpact": "reimbursement",
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "effectiveDate": null,
+    "expiryDate": null,
+    "sourceIds": ["src-stanford-lodging", "src-stanford-docs"],
+    "confidence": 0.78,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  }
+]

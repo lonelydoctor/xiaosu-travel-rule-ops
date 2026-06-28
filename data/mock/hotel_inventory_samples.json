@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hotel-alt-ff-nanshan",
+    "hotelName": "万豪万枫深圳南山科技园店",
+    "brandTier": "midscale",
+    "city": "深圳",
+    "district": "南山区科技园",
+    "nightlyRateRmb": 568,
+    "distanceKm": 1.4,
+    "cancellationPolicy": "入住日前 18:00 前可取消",
+    "contracted": true,
+    "inventoryStatus": "available"
+  },
+  {
+    "id": "hotel-alt-hgi-nanshan",
+    "hotelName": "希尔顿花园深圳南山科技园店",
+    "brandTier": "midscale",
+    "city": "深圳",
+    "district": "南山区科技园",
+    "nightlyRateRmb": 590,
+    "distanceKm": 1.9,
+    "cancellationPolicy": "入住日前 16:00 前可取消",
+    "contracted": true,
+    "inventoryStatus": "available"
+  },
+  {
+    "id": "hotel-alt-upscale-expo",
+    "hotelName": "深圳湾会展商务酒店",
+    "brandTier": "upscale",
+    "city": "深圳",
+    "district": "后海",
+    "nightlyRateRmb": 720,
+    "distanceKm": 2.8,
+    "cancellationPolicy": "展会期间不可取消",
+    "contracted": false,
+    "inventoryStatus": "limited"
+  }
+]

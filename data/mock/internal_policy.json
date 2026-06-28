@@ -1,0 +1,65 @@
+{
+  "id": "policy-qiming-cn-2026",
+  "companyName": "启明智能科技有限公司",
+  "policyName": "员工商旅出行手册",
+  "version": "2026.1",
+  "effectiveDate": "2026-01-01",
+  "sourceIds": ["src-company-travel-handbook-2026"],
+  "cabinPolicy": "国内差旅默认经济舱。L1-L5 员工不得直接按字母舱位判断是否升舱，必须先解析物理舱位；同一物理经济舱内因航班异常、库存变化或合理改签产生的价差可凭证报销。超级经济舱、公务舱、头等舱需升级审批，公务舱或头等舱默认需 VP 级审批。",
+  "hotelPolicy": "酒店应按子品牌、城市、入住日期、协议价和价格合理性综合判断，不得仅凭集团名称判定为豪华酒店。L1-L3 仅允许中端及以下品牌，L4-L5 允许中高端及以下品牌；不得超过城市差标。展会、旺季、协议满房、客户指定会场、安全原因或航班异常延住可提交特殊申请。",
+  "disruptionPolicy": "航班取消、延误、天气、空管、流控或航司原因导致的改签费、延住酒店费、打车费和 no-show 损失，必须提供航延/取消证明、航司特殊处理公告、订单变更记录、费用发票和员工时间线说明。",
+  "bookingPolicy": "机票、酒店、火车和用车原则上通过公司指定 OA/商旅平台/TMC 预订。平台外散订必须提交平台不可用截图、协议满房或价格异常证明、同日比价、审批说明、订单、付款凭证、发票和沟通记录。",
+  "internationalPolicy": "国际差旅应在出行前确认签证、保险、预算和外币报销口径。外币报销按企业配置汇率执行，员工不得自行选择最有利汇率；海外 receipt、invoice、tax invoice、信用卡账单和付款凭证应同时保存。",
+  "receiptPolicy": "差旅报销必须保存原始电子凭证、订单、付款证明和查验结果；不得虚构行程、重复报销、代开发票、拆分费用或绕开审批。",
+  "cityHotelCaps": {
+    "北京": 650,
+    "上海": 650,
+    "深圳": 600,
+    "广州": 550,
+    "杭州": 550,
+    "成都": 500,
+    "武汉": 450,
+    "西安": 450
+  },
+  "employeeLevels": {
+    "L1": {
+      "cabinAllowed": ["economy"],
+      "hotelTierMax": "midscale",
+      "upgradeApprover": "部门负责人 + 差旅管理员"
+    },
+    "L2": {
+      "cabinAllowed": ["economy"],
+      "hotelTierMax": "midscale",
+      "upgradeApprover": "部门负责人 + 差旅管理员"
+    },
+    "L3": {
+      "cabinAllowed": ["economy"],
+      "hotelTierMax": "midscale",
+      "upgradeApprover": "部门负责人 + 差旅管理员"
+    },
+    "L4": {
+      "cabinAllowed": ["economy"],
+      "hotelTierMax": "upper_midscale",
+      "upgradeApprover": "部门负责人 + 差旅管理员"
+    },
+    "L5": {
+      "cabinAllowed": ["economy"],
+      "hotelTierMax": "upper_midscale",
+      "upgradeApprover": "部门负责人 + 差旅管理员"
+    },
+    "L6": {
+      "cabinAllowed": ["economy", "premium_economy"],
+      "hotelTierMax": "upscale",
+      "upgradeApprover": "VP 或授权审批人"
+    }
+  },
+  "approvalMatrix": {
+    "ordinaryTrip": ["直属经理"],
+    "overBudgetHotel": ["直属经理", "差旅管理员", "财务审核"],
+    "premiumCabin": ["部门负责人", "差旅管理员", "VP"],
+    "offPlatformBooking": ["直属经理", "财务审核"],
+    "internationalTrip": ["直属经理", "部门负责人", "财务审核"],
+    "missingEvidence": ["财务审核"]
+  },
+  "postApprovalSlaBusinessDays": 2
+}

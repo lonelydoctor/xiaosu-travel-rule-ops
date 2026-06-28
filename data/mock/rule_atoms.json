@@ -1,0 +1,730 @@
+[
+  {
+    "id": "ra-cabin-001",
+    "domain": "airline",
+    "title": "字母舱位先映射物理舱位",
+    "sourceIds": [
+      "src-cz-fare-2026",
+      "src-sq-fare-types"
+    ],
+    "ruleText": "M 舱在当前样例中解析为经济舱物理舱位；字母舱位不得直接等同公务舱或违规升舱，但南航完整 RBD 仍需人工确认。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "applicableCarrier": "南方航空",
+    "applicableCity": "北京,深圳",
+    "applicableFareClass": "M",
+    "conditions": [
+      "国内航线",
+      "员工经济舱政策",
+      "字母舱位 M"
+    ],
+    "exceptions": [
+      "改签后进入 W/S/C/J/F/A 等更高物理舱位时需升级审批"
+    ],
+    "requiredDocuments": [
+      "电子客票行程单",
+      "舱位/票价产品截图",
+      "改签记录"
+    ],
+    "decisionImpact": "approval",
+    "confidence": 0.7,
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-fare-001",
+    "domain": "airline",
+    "title": "同物理舱位价差不等同升舱",
+    "sourceIds": [
+      "src-hu-domestic-ticket-rules",
+      "src-sq-fare-types"
+    ],
+    "ruleText": "同一物理经济舱内子舱位变化导致的价差和手续费，应按票价差额/退改签费解释，不应直接认定为违规升舱。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "改签前后均为经济舱",
+      "存在票价差额"
+    ],
+    "exceptions": [
+      "改签后进入超级经济舱、公务舱或头等舱"
+    ],
+    "requiredDocuments": [
+      "原票",
+      "新票",
+      "改签费明细",
+      "改签原因"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.82,
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-fee-001",
+    "domain": "fee",
+    "title": "燃油附加费需按出票税费明细或 live pricing 解释",
+    "sourceIds": [
+      "src-hu-domestic-ticket-rules",
+      "src-ana-fare-rules",
+      "src-caac-eit"
+    ],
+    "ruleText": "国内燃油附加费和民航发展基金当前金额不得静态写死；报销说明应引用出票税费明细或航司报价接口，并区分成人、儿童、婴儿规则。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "机票税费附加费",
+      "预算或报销解释"
+    ],
+    "exceptions": [
+      "电子客票已列明税费且发票一致"
+    ],
+    "requiredDocuments": [
+      "电子客票行程单",
+      "税费明细",
+      "出票报价截图"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.72,
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "coverageStatus": "needs_live_api",
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-airport-001",
+    "domain": "airport",
+    "title": "航站楼/柜台变化触发提醒和归因复核",
+    "sourceIds": [
+      "src-pek-departure-guide",
+      "src-shanghai-airport-cutoff",
+      "src-shenzhen-airlines-counter",
+      "src-tfu-passenger-guide"
+    ],
+    "ruleText": "航站楼、值机柜台、截载时间和登机口变化用于触发客服提醒、用车缓冲和误机责任人工复核。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "多航站楼机场",
+      "误机或改签争议"
+    ],
+    "exceptions": [
+      "实时航显/航司现场信息优先于静态知识库"
+    ],
+    "requiredDocuments": [
+      "实时源截图",
+      "平台提醒日志",
+      "用车轨迹",
+      "到柜台时间"
+    ],
+    "decisionImpact": "customer_service",
+    "confidence": 0.82,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "coverageStatus": "needs_live_api",
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-special-001",
+    "domain": "disruption",
+    "title": "天气/空管特殊处理公告需逐字段匹配",
+    "sourceIds": [
+      "src-airchina-typhoon-notice-sample",
+      "src-mot-passenger-service"
+    ],
+    "ruleText": "台风、天气或空管导致航班异常时，只有客票落入航司当期特殊处理公告的票号、出票日、航班日和航线范围，才可按公告免费退改。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "台风/天气/空管",
+      "航司特殊处理公告"
+    ],
+    "exceptions": [
+      "公告已过期或客票不在范围内"
+    ],
+    "requiredDocuments": [
+      "特殊处理公告",
+      "票号",
+      "出票时间",
+      "取消订座记录"
+    ],
+    "decisionImpact": "customer_service",
+    "confidence": 0.86,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "coverageStatus": "needs_live_api",
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-disruption-001",
+    "domain": "disruption",
+    "title": "航班异常证明和特殊处理材料",
+    "sourceIds": [
+      "src-flight-normal-rule",
+      "src-airchina-delay-certificate",
+      "src-ceair-delay-certificate",
+      "src-csair-delay-certificate"
+    ],
+    "ruleText": "航班取消/延误证明应包含航班号、日期、取消或延误原因、出具机构和时间；异常退改和延住需同时保留特殊处理公告、改签记录和费用凭证。",
+    "effectiveDate": "2017-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "航班取消或延误",
+      "产生改签/延住/打车费用"
+    ],
+    "exceptions": [
+      "证明入口和可查询期限变化时需实时复核"
+    ],
+    "requiredDocuments": [
+      "航班取消/延误证明",
+      "航司特殊处理公告",
+      "原机票和改签记录",
+      "延住酒店订单与发票",
+      "打车行程单与发票"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.88,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-disruption-002",
+    "domain": "reimbursement",
+    "title": "异常费用材料包",
+    "sourceIds": [
+      "src-airchina-delay-certificate",
+      "src-ceair-delay-certificate",
+      "src-csair-delay-certificate",
+      "src-mof-evoucher"
+    ],
+    "ruleText": "航班异常导致改签费、延住酒店费、打车费或 no-show 损失时，必须把航班异常证明、特殊处理公告、改签记录、订单、发票和付款凭证作为同一证据包提交。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "航班取消或延误",
+      "产生改签/延住/打车/no-show 费用"
+    ],
+    "exceptions": [
+      "缺少关键证明时进入补件或人工复核"
+    ],
+    "requiredDocuments": [
+      "航班取消/延误证明",
+      "航司特殊处理公告",
+      "原机票和改签记录",
+      "延住酒店订单与发票",
+      "打车行程单与发票",
+      "付款凭证"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.89,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-liability-001",
+    "domain": "disruption",
+    "title": "航司原因与非航司原因食宿承担不同",
+    "sourceIds": [
+      "src-flight-normal-rule",
+      "src-airchina-irregular",
+      "src-csair-delay-cancel-faq",
+      "src-ceair-coc"
+    ],
+    "ruleText": "始发地承运人原因延误/取消由承运人提供餐食或住宿等服务；天气、空管等非承运人原因通常由承运人协助安排，费用由旅客自理。",
+    "effectiveDate": "2017-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "始发地航班延误或取消",
+      "需要判断餐食住宿承担"
+    ],
+    "exceptions": [
+      "经停地延误/取消或备降时承运人应向旅客提供餐食或住宿服务"
+    ],
+    "requiredDocuments": [
+      "航班异常证明",
+      "航司原因说明",
+      "现场服务凭证",
+      "发票"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.93,
+    "riskLevel": "low",
+    "humanReviewRequired": false,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-hotel-001",
+    "domain": "hotel",
+    "title": "酒店等级按子品牌判断",
+    "sourceIds": [
+      "src-marriott-brand-2026",
+      "src-hilton-brands",
+      "src-hworld-20f-2025"
+    ],
+    "ruleText": "万豪万枫、希尔顿花园、全季等酒店应按子品牌等级和城市差标判断，不能仅凭集团名按豪华酒店驳回。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "applicableHotelBrand": "万豪万枫",
+    "conditions": [
+      "酒店集团存在多个子品牌",
+      "员工住宿等级限制"
+    ],
+    "exceptions": [
+      "品牌等级来源置信度低或门店定位异常时需人工复核"
+    ],
+    "requiredDocuments": [
+      "品牌矩阵来源",
+      "入住日期价格截图",
+      "城市差标"
+    ],
+    "decisionImpact": "approval",
+    "confidence": 0.84,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-hotel-exception-001",
+    "domain": "hotel",
+    "title": "展会/旺季超差标进入特殊申请",
+    "sourceIds": [
+      "src-stanford-lodging",
+      "src-stanford-docs"
+    ],
+    "ruleText": "展会、旺季、城市价格异常导致酒店超差标时，应要求展会/价格/库存证据并进入特殊申请流程。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "酒店超差标",
+      "展会/旺季/城市价格异常"
+    ],
+    "exceptions": [
+      "仍有政策内同区域可订房时需说明未选原因"
+    ],
+    "requiredDocuments": [
+      "展会日历",
+      "同城同档酒店价格样本",
+      "无房或超协议价截图",
+      "审批说明"
+    ],
+    "decisionImpact": "approval",
+    "confidence": 0.76,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-contracted-hotel-001",
+    "domain": "hotel",
+    "title": "协议酒店满房或价格异常允许有证据替代",
+    "sourceIds": [
+      "src-stanford-lodging",
+      "src-stanford-docs"
+    ],
+    "ruleText": "协议酒店无房、协议价不可订或平台价格倒挂时，可选择同集团/同 tier/相邻商圈替代酒店，并记录供应异常和比价证明。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "协议满房",
+      "协议价不可订",
+      "平台价格倒挂",
+      "临时延住"
+    ],
+    "exceptions": [
+      "无截图、无审批或存在明显低价合规选项时需人工复核"
+    ],
+    "requiredDocuments": [
+      "无房截图",
+      "协议价不可订截图",
+      "同日比价",
+      "审批说明"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.78,
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-off-platform-001",
+    "domain": "reimbursement",
+    "title": "平台外散订必须补救合规",
+    "sourceIds": [
+      "src-ftr-ets",
+      "src-stanford-docs",
+      "src-mof-evoucher"
+    ],
+    "ruleText": "平台外散订属于企业内控例外，需补充例外原因、审批记录、平台/TMC不可用证明、订单、付款凭证、发票和沟通记录。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "平台外散订",
+      "员工申请报销"
+    ],
+    "exceptions": [
+      "无例外原因或无审批时不得自动通过"
+    ],
+    "requiredDocuments": [
+      "例外原因",
+      "审批记录",
+      "不可用证明",
+      "订单",
+      "付款凭证",
+      "发票",
+      "沟通记录"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.78,
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-international-001",
+    "domain": "international",
+    "title": "国际差旅汇率和海外票据需配置化复核",
+    "sourceIds": [
+      "src-chinatax-deduction-voucher",
+      "src-safe-rmb-mid",
+      "src-chinamoney-mid",
+      "src-boc-fx"
+    ],
+    "ruleText": "国际差旅外币费用需按企业配置的汇率来源和日期折算；海外 receipt/invoice/tax invoice 应保留原币金额、税费、付款证明和业务目的。",
+    "effectiveDate": "2018-07-01",
+    "expiryDate": null,
+    "conditions": [
+      "外币费用",
+      "海外票据",
+      "个人垫付"
+    ],
+    "exceptions": [
+      "缺字段、现金小票或大额支出必须人工复核"
+    ],
+    "requiredDocuments": [
+      "原币票据",
+      "付款证明",
+      "汇率来源",
+      "业务目的",
+      "行程证明"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.86,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-reimbursement-001",
+    "domain": "reimbursement",
+    "title": "电子凭证需真实性和重复报销校验",
+    "sourceIds": [
+      "src-mof-evoucher",
+      "src-chinatax-digital-invoice",
+      "src-invoice-verification",
+      "src-caac-eit"
+    ],
+    "ruleText": "电子发票、电子行程单等应查验真实合法并保存原始电子凭证，防止重复报销或重复入账。",
+    "effectiveDate": null,
+    "expiryDate": null,
+    "conditions": [
+      "电子发票",
+      "电子行程单",
+      "数电票"
+    ],
+    "exceptions": [
+      "查验平台不可用时记录失败原因并进入人工复核"
+    ],
+    "requiredDocuments": [
+      "原始电子凭证",
+      "查验结果",
+      "订单",
+      "付款证明"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.92,
+    "riskLevel": "high",
+    "humanReviewRequired": false,
+    "coverageStatus": "needs_live_api",
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "ra-handbook-approval-001",
+    "domain": "knowledge_base",
+    "title": "差旅必须有真实业务目的和事前审批",
+    "sourceIds": [
+      "src-company-travel-handbook-2026",
+      "src-stanford-docs"
+    ],
+    "ruleText": "员工出差必须提交真实业务目的、行程计划和审批记录；紧急出行可先执行后补审批，但须在 2 个工作日内补齐。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "员工出差",
+      "客户拜访/项目交付/会议/培训/招聘"
+    ],
+    "exceptions": [
+      "紧急客户故障、航班异常、目的地临时管制可先出行后补审批"
+    ],
+    "requiredDocuments": [
+      "出差申请",
+      "审批记录",
+      "行程计划",
+      "业务目的说明"
+    ],
+    "decisionImpact": "approval",
+    "confidence": 0.9,
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  },
+  {
+    "id": "ra-handbook-platform-001",
+    "domain": "reimbursement",
+    "title": "默认通过公司指定平台预订",
+    "sourceIds": [
+      "src-company-travel-handbook-2026",
+      "src-ftr-ets",
+      "src-stanford-docs"
+    ],
+    "ruleText": "机票、酒店、火车和用车原则上通过公司指定 OA/商旅平台/TMC 预订；平台外散订必须提交不可用证明、比价、审批、订单、付款凭证和发票。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "员工申请差旅报销",
+      "订单来自平台外渠道"
+    ],
+    "exceptions": [
+      "协议满房、系统故障、紧急改签、航班异常延住、目的地临时管制"
+    ],
+    "requiredDocuments": [
+      "平台不可用截图",
+      "比价证明",
+      "审批说明",
+      "订单",
+      "付款凭证",
+      "发票",
+      "沟通记录"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.86,
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  },
+  {
+    "id": "ra-handbook-flight-001",
+    "domain": "airline",
+    "title": "国内差旅默认经济舱，先判断物理舱位",
+    "sourceIds": [
+      "src-company-travel-handbook-2026",
+      "src-caac-eit",
+      "src-cz-fare-2026",
+      "src-hu-domestic-ticket-rules"
+    ],
+    "ruleText": "国内差旅默认经济舱；字母舱位不得直接等同物理舱位，经济舱内子舱位价差不等同违规升舱；超级经济舱、公务舱、头等舱需升级审批。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "国内机票",
+      "L1-L5 员工",
+      "字母舱位或改签价差"
+    ],
+    "exceptions": [
+      "连续飞行、伤病、客户陪同、航班异常等场景可升级审批"
+    ],
+    "requiredDocuments": [
+      "电子客票行程单",
+      "原票和新票",
+      "改签费明细",
+      "舱位截图",
+      "升级审批"
+    ],
+    "decisionImpact": "approval",
+    "confidence": 0.88,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  },
+  {
+    "id": "ra-handbook-hotel-001",
+    "domain": "hotel",
+    "title": "酒店按子品牌、城市差标和入住日价格判断",
+    "sourceIds": [
+      "src-company-travel-handbook-2026",
+      "src-marriott-brand-2026",
+      "src-hilton-brands",
+      "src-stanford-lodging"
+    ],
+    "ruleText": "酒店合规性应按子品牌、城市、入住日期、协议价和价格合理性综合判断；不得仅凭集团名称判定为豪华酒店。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "酒店审批或报销",
+      "集团多子品牌",
+      "城市差标"
+    ],
+    "exceptions": [
+      "展会、旺季、客户指定会场、安全原因、航班异常延住可申请例外"
+    ],
+    "requiredDocuments": [
+      "酒店订单",
+      "住宿发票",
+      "城市差标",
+      "同城比价",
+      "协议满房或展会证明"
+    ],
+    "decisionImpact": "approval",
+    "confidence": 0.86,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  },
+  {
+    "id": "ra-handbook-disruption-001",
+    "domain": "disruption",
+    "title": "航班异常费用必须提交时间线和证据包",
+    "sourceIds": [
+      "src-company-travel-handbook-2026",
+      "src-flight-normal-rule",
+      "src-airchina-delay-certificate",
+      "src-ceair-delay-certificate",
+      "src-csair-delay-certificate"
+    ],
+    "ruleText": "台风、天气、空管、流控或航司原因导致航班异常时，改签费、延住酒店、打车和 no-show 损失可进入异常报销，但必须提交航班证明、特殊处理公告、改签记录和费用时间线。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "航班取消/延误/备降",
+      "产生补救费用"
+    ],
+    "exceptions": [
+      "自行升舱、绕路、非必要延住或无时间线证据需人工复核"
+    ],
+    "requiredDocuments": [
+      "航班取消/延误证明",
+      "航司特殊处理公告",
+      "原机票和改签记录",
+      "延住酒店订单与发票",
+      "打车行程单与发票",
+      "员工说明"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.89,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  },
+  {
+    "id": "ra-handbook-international-001",
+    "domain": "international",
+    "title": "国际差旅外币票据按企业配置汇率报销",
+    "sourceIds": [
+      "src-company-travel-handbook-2026",
+      "src-chinatax-deduction-voucher",
+      "src-safe-rmb-mid",
+      "src-chinamoney-mid",
+      "src-boc-fx"
+    ],
+    "ruleText": "国际差旅外币报销应按企业配置汇率口径执行，员工不得自行选择最有利汇率；海外票据需保留原币金额、付款证明、业务目的和行程证明。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "境外差旅",
+      "外币票据",
+      "个人垫付"
+    ],
+    "exceptions": [
+      "大额现金支出、缺字段票据或税务抵扣不确定时必须人工复核"
+    ],
+    "requiredDocuments": [
+      "原币票据",
+      "付款证明",
+      "汇率来源",
+      "业务目的",
+      "行程证明",
+      "签证或邀请函"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.87,
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  },
+  {
+    "id": "ra-handbook-receipt-001",
+    "domain": "invoice",
+    "title": "差旅票据必须真实、可查验、可归档",
+    "sourceIds": [
+      "src-company-travel-handbook-2026",
+      "src-mof-evoucher",
+      "src-chinatax-digital-invoice",
+      "src-invoice-verification",
+      "src-caac-eit"
+    ],
+    "ruleText": "差旅报销必须保存原始电子凭证、订单、付款证明和查验结果；不得虚构行程、重复报销、代开发票或拆分费用。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "差旅报销",
+      "电子发票/电子行程单/数电票"
+    ],
+    "exceptions": [
+      "查验平台不可用时记录失败原因并进入人工复核"
+    ],
+    "requiredDocuments": [
+      "原始电子凭证",
+      "发票查验结果",
+      "订单",
+      "付款证明",
+      "审批记录"
+    ],
+    "decisionImpact": "reimbursement",
+    "confidence": 0.92,
+    "riskLevel": "high",
+    "humanReviewRequired": false,
+    "lastReviewedAt": "2026-06-27",
+    "needsLiveApi": true,
+    "configurable": true
+  },
+  {
+    "id": "ra-handbook-agent-quality-001",
+    "domain": "knowledge_base",
+    "title": "差旅知识更新必须生成客服回归测试",
+    "sourceIds": [
+      "src-company-travel-handbook-2026"
+    ],
+    "ruleText": "任何差旅政策、航司公告、酒店品牌、票据材料或汇率口径更新后，必须生成知识补丁和客服 Agent 回归测试；测试未通过时不得发布到员工问答或客服话术。",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": null,
+    "conditions": [
+      "知识库更新",
+      "客服话术更新",
+      "智能客服答案更新"
+    ],
+    "exceptions": [
+      "低风险文案修订可走快速发布；涉及报销结论的变更必须走发布闸门"
+    ],
+    "requiredDocuments": [
+      "来源链接",
+      "规则 diff",
+      "回归测试结果",
+      "负责人确认记录"
+    ],
+    "decisionImpact": "regression_test",
+    "confidence": 0.9,
+    "riskLevel": "critical",
+    "humanReviewRequired": true,
+    "lastReviewedAt": "2026-06-27",
+    "configurable": true
+  }
+]

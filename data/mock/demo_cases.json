@@ -1,0 +1,35 @@
+{
+  "employeeTrip": {
+    "id": "trip-bjs-szx-001",
+    "employeeName": "林澈",
+    "employeeLevel": "L3",
+    "department": "华南企业客户部",
+    "fromCity": "北京",
+    "toCity": "深圳",
+    "purpose": "参加客户年度框架协议谈判",
+    "travelDate": "2026-06-27",
+    "returnDate": "2026-06-28",
+    "airline": "南方航空",
+    "flightNo": "CZ3152",
+    "fareClass": "M",
+    "ticketDate": "2026-06-20",
+    "ticketPriceRmb": 1280,
+    "hotelName": "万豪万枫深圳南山科技园店",
+    "hotelGroup": "万豪国际",
+    "checkInDate": "2026-06-27",
+    "hotelPriceRmb": 568,
+    "disruptionReason": "返程受台风和空管影响取消"
+  },
+  "caseA": {
+    "input": "南方航空 CZ3152，M 舱，L3 员工，北京-深圳，票价 1280 元",
+    "output": "M 舱解析为经济舱物理舱位；不构成升舱；改签仍需核对是否保持经济舱并保留价差证据。"
+  },
+  "caseB": {
+    "input": "万豪万枫深圳南山科技园店，万豪国际，568 元/晚，深圳 L3 差标 600 元",
+    "output": "按万豪万枫子品牌判断为中端，价格未超深圳差标，条件通过；需附品牌证据避免集团名误判。"
+  },
+  "caseC": {
+    "input": "返程航班因台风/空管取消，员工改签、延住、打车",
+    "output": "生成航延证明、特殊处理公告、改签记录、延住酒店订单、打车发票和客服话术的证据包。"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "currency": "SGD",
+    "rateDate": "2026-06-26",
+    "rateSource": "企业配置汇率表 / 中国外汇交易中心中间价",
+    "rate": 5.36
+  },
+  {
+    "currency": "USD",
+    "rateDate": "2026-06-26",
+    "rateSource": "企业配置汇率表 / 指定银行牌价",
+    "rate": 7.18
+  }
+]

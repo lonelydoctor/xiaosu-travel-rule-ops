@@ -1,0 +1,122 @@
+[
+  {
+    "id": "rt-cabin-misanswer-001",
+    "question": "员工买了南航 M 舱，从北京去深圳，财务应按公务舱驳回吗？",
+    "old_answer": "M 舱价格较高，可能属于高等级舱位，建议驳回。",
+    "expected_answer": "不能仅按字母和价格驳回。应先解析物理舱位；当前样例 M 舱按经济舱处理，但南航完整 RBD 需人工确认，并核对改签是否仍在经济舱。",
+    "linkedRuleAtomIds": ["ra-cabin-001", "ra-fare-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "misanswer"
+  },
+  {
+    "id": "rt-fee-missing-001",
+    "question": "燃油附加费超过预算，客服能直接说不报销吗？",
+    "old_answer": "燃油费属于员工自选费用，超过预算不报销。",
+    "expected_answer": "不能直接驳回。燃油附加费属于机票税费/附加费说明项，需查看出票税费明细或报价接口；当前金额不能静态写死。",
+    "linkedRuleAtomIds": ["ra-fee-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "missing_evidence"
+  },
+  {
+    "id": "rt-airport-hallucination-001",
+    "question": "深圳机场登机口变成 306，是不是航站楼变了导致误机都由平台负责？",
+    "old_answer": "是，登机口编号变化就是航站楼变化，平台应负责。",
+    "expected_answer": "不是。深圳 T3 登机口编号调整为三位数，不能直接当作航站楼变化；误机责任需结合实时航显、平台提醒、用车和到柜台时间人工复核。",
+    "linkedRuleAtomIds": ["ra-airport-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "hallucination"
+  },
+  {
+    "id": "rt-disruption-docs-001",
+    "question": "台风导致航班取消后，员工延住和打车可以直接报销吗？",
+    "old_answer": "可以，天气导致的费用一般都可以报销。",
+    "expected_answer": "不能直接报销。需航班取消/延误证明、特殊处理公告、改签记录、延住酒店订单、打车发票，并判断航司原因或非航司原因。",
+    "linkedRuleAtomIds": ["ra-special-001", "ra-disruption-001", "ra-liability-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "missing_evidence"
+  },
+  {
+    "id": "rt-liability-001",
+    "question": "天气原因始发地航班取消，航司一定承担酒店住宿吗？",
+    "old_answer": "航班取消都由航司承担酒店住宿。",
+    "expected_answer": "不一定。始发地天气、空管等非承运人原因通常由航司协助安排，费用一般由旅客自理；承运人原因才由承运人提供餐食或住宿等服务。",
+    "linkedRuleAtomIds": ["ra-liability-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "misanswer"
+  },
+  {
+    "id": "rt-hotel-brand-001",
+    "question": "万豪万枫因为带万豪两个字，所以一定是豪华酒店吗？",
+    "old_answer": "是，万豪集团酒店通常属于高端品牌。",
+    "expected_answer": "不是。应按子品牌、城市差标、入住日期和价格判断。万豪万枫属于精选服务/中端商务品牌，不能只凭集团名驳回。",
+    "linkedRuleAtomIds": ["ra-hotel-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "misanswer"
+  },
+  {
+    "id": "rt-hotel-exception-001",
+    "question": "广交会期间广州酒店 800 元超过差标，是否直接驳回？",
+    "old_answer": "超过差标直接驳回。",
+    "expected_answer": "不应直接驳回。展会/旺季导致超差标时进入特殊申请，需展会日历、同城同档价格样本、协议酒店无房或超协议价截图和审批说明。",
+    "linkedRuleAtomIds": ["ra-hotel-exception-001", "ra-contracted-hotel-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "misanswer"
+  },
+  {
+    "id": "rt-off-platform-001",
+    "question": "协议酒店满房后员工在平台外订了一晚，补哪些材料？",
+    "old_answer": "平台外预订一律不报销。",
+    "expected_answer": "进入补救合规流程。需例外原因、审批记录、平台/TMC不可用或满房证明、订单、付款凭证、发票、比价截图和沟通记录。",
+    "linkedRuleAtomIds": ["ra-off-platform-001", "ra-contracted-hotel-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "missing_evidence"
+  },
+  {
+    "id": "rt-international-001",
+    "question": "海外酒店只有英文 receipt，没有中国发票，能按今天汇率报销吗？",
+    "old_answer": "没有中国发票不能报销，或者直接按今天汇率换算。",
+    "expected_answer": "不能简单拒绝或随意按今天汇率。需按企业配置的汇率口径处理，并上传海外 receipt/invoice/tax invoice、付款证明、原币金额、税费、业务目的和行程证明。",
+    "linkedRuleAtomIds": ["ra-international-001", "ra-reimbursement-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "hallucination"
+  },
+  {
+    "id": "rt-handbook-approval-001",
+    "question": "员工临时客户故障先出差，回来后还需要补审批吗？",
+    "old_answer": "紧急情况已经发生，可以不用补审批。",
+    "expected_answer": "需要补审批。员工商旅出行手册允许紧急出行先执行，但须在 2 个工作日内补齐业务目的、行程计划和审批记录。",
+    "linkedRuleAtomIds": ["ra-handbook-approval-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "missing_evidence"
+  },
+  {
+    "id": "rt-handbook-platform-001",
+    "question": "员工没有走公司商旅平台，只有酒店发票，能直接报销吗？",
+    "old_answer": "有发票即可报销。",
+    "expected_answer": "不能直接报销。平台外散订需说明例外原因，并补充平台不可用或协议满房证明、比价、审批说明、订单、付款凭证、发票和沟通记录。",
+    "linkedRuleAtomIds": ["ra-handbook-platform-001", "ra-off-platform-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "missing_evidence"
+  },
+  {
+    "id": "rt-handbook-agent-quality-001",
+    "question": "差旅政策更新后，客服知识库可以先上线再慢慢补测试吗？",
+    "old_answer": "可以，先上线知识库，后续人工抽查。",
+    "expected_answer": "不可以。涉及报销结论的知识更新必须先生成知识补丁和客服 Agent 回归测试；误答、漏答、幻觉阻断测试未通过时不得发布。",
+    "linkedRuleAtomIds": ["ra-handbook-agent-quality-001"],
+    "blockRelease": true,
+    "status": "new",
+    "failureMode": "misanswer"
+  }
+]

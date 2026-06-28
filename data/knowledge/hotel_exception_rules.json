@@ -1,0 +1,36 @@
+[
+  {
+    "id": "hotel-event-peak-season-001",
+    "domain": "hotel",
+    "title": "展会/旺季导致酒店超差标进入特殊申请",
+    "ruleText": "入住城市和日期命中大型展会、会议、赛事、节假日旺季，且同城同档酒店价格或可订房量异常时，超差标应进入特殊申请，而不是直接驳回。",
+    "conditions": ["展会/旺季", "城市价格异常", "超城市差标"],
+    "exceptions": ["仍存在可订、同区域、同档且不超标酒店时，需解释为何未选择"],
+    "requiredDocuments": ["官方展会/场馆日历", "同城同档酒店价格样本", "协议/优选酒店无房或超协议价截图", "业务说明"],
+    "decisionImpact": "approval",
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "effectiveDate": null,
+    "expiryDate": null,
+    "sourceIds": ["src-stanford-lodging", "src-stanford-docs"],
+    "confidence": 0.76,
+    "lastReviewedAt": "2026-06-27"
+  },
+  {
+    "id": "hotel-channel-anomaly-001",
+    "domain": "hotel",
+    "title": "酒店渠道房态/价格异常需重查供应源",
+    "ruleText": "同一酒店在不同渠道出现有房/无房、价格大幅偏离、货币换算警告或缓存过期时，应重查供应源并记录 channel_anomaly，不应直接判员工违规。",
+    "conditions": ["协议价不可订", "平台价格倒挂", "房态冲突"],
+    "exceptions": ["员工绕过平台且无截图/审批时仍需补件"],
+    "requiredDocuments": ["查询时间", "入住退房日期", "渠道截图", "含税价", "取消政策"],
+    "decisionImpact": "customer_service",
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "effectiveDate": null,
+    "expiryDate": null,
+    "sourceIds": ["src-stanford-lodging"],
+    "confidence": 0.72,
+    "lastReviewedAt": "2026-06-27"
+  }
+]

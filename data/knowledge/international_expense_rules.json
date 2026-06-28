@@ -1,0 +1,37 @@
+[
+  {
+    "id": "intl-fx-config-001",
+    "domain": "international",
+    "title": "国际差旅汇率口径必须企业配置化",
+    "ruleText": "外币费用可按交易日、入账日、报销日、公司指定汇率、人民银行/中国外汇交易中心中间价或指定银行牌价折算；系统不得把任一口径硬编码为唯一正确。",
+    "conditions": ["外币费用", "国际机票/海外酒店/境外打车/垫付报销"],
+    "exceptions": ["企业制度已指定汇率源、日期和价类时，按配置执行"],
+    "requiredDocuments": ["原币票据", "信用卡账单或付款证明", "汇率来源", "汇率日期", "报销说明"],
+    "decisionImpact": "reimbursement",
+    "riskLevel": "medium",
+    "humanReviewRequired": true,
+    "effectiveDate": null,
+    "expiryDate": null,
+    "sourceIds": ["src-safe-rmb-mid", "src-chinamoney-mid", "src-boc-fx", "src-zoho-fx"],
+    "confidence": 0.9,
+    "lastReviewedAt": "2026-06-27",
+    "fxRatePolicyOptions": ["transaction_date", "card_posting_amount", "reimbursement_date", "company_designated_rate", "pboc_cfets_mid", "bank_board_rate"]
+  },
+  {
+    "id": "intl-overseas-receipt-001",
+    "domain": "international",
+    "title": "海外 receipt/invoice/tax invoice 不等同中国发票但需保留字段",
+    "ruleText": "海外酒店、机票、打车和餐食凭证应至少包含商户、国家/地区、日期、币种、金额、税费、付款方式、业务目的；中国发票不可得时，可按境外收款凭证和付款证明组合归档。",
+    "conditions": ["海外票据", "无中国发票", "个人垫付"],
+    "exceptions": ["缺字段、现金小票、大额或税务敏感支出必须人工复核"],
+    "requiredDocuments": ["receipt/invoice/tax invoice", "付款证明", "业务目的", "行程证明", "税费明细"],
+    "decisionImpact": "reimbursement",
+    "riskLevel": "high",
+    "humanReviewRequired": true,
+    "effectiveDate": "2018-07-01",
+    "expiryDate": null,
+    "sourceIds": ["src-chinatax-deduction-voucher", "src-safe-current-account-2020", "src-irs-p463"],
+    "confidence": 0.86,
+    "lastReviewedAt": "2026-06-27"
+  }
+]

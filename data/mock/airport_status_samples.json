@@ -1,0 +1,38 @@
+[
+  {
+    "id": "airport-pek-cz-domestic",
+    "airport": "北京大兴机场",
+    "airportCode": "PKX",
+    "terminal": "主航站楼",
+    "carrier": "南方航空",
+    "recommendedArrivalMinutesBeforeDeparture": 120,
+    "checkinCounter": "B 岛值机区",
+    "riskLevel": "medium",
+    "status": "watch",
+    "reminders": [
+      "出发前 24 小时再次确认值机柜台和截载时间",
+      "国内航班建议至少提前 120 分钟到达机场",
+      "如发生柜台或登机口变化，保留航司短信或机场小程序截图"
+    ],
+    "requiredEvidence": ["机场/航司实时截图", "平台提醒记录", "用车到达记录"],
+    "sourceRuleIds": ["airport-pek-checkin-001", "airport-liability-001"]
+  },
+  {
+    "id": "airport-szx-cz-return",
+    "airport": "深圳宝安机场",
+    "airportCode": "SZX",
+    "terminal": "T3",
+    "carrier": "南方航空",
+    "recommendedArrivalMinutesBeforeDeparture": 110,
+    "checkinCounter": "A/B 值机岛",
+    "riskLevel": "medium",
+    "status": "watch",
+    "reminders": [
+      "深圳 T3 三位数登机口不等于航站楼变化",
+      "卫星厅登机口需预留摆渡和步行时间",
+      "误机争议需保留航显、提醒日志和到达时间"
+    ],
+    "requiredEvidence": ["航显或小程序截图", "客服提醒记录", "到达柜台/安检时间"],
+    "sourceRuleIds": ["airport-szx-gate-001", "airport-liability-001"]
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "id": "employee-travel-handbook-2026",
+  "title": "员工商旅出行手册",
+  "companyName": "启明智能科技有限公司",
+  "version": "2026.1",
+  "effectiveDate": "2026-01-01",
+  "ownerRole": "人力行政与财务共享中心",
+  "approvalRoles": ["直属经理", "部门负责人", "差旅管理员", "财务审核", "VP"],
+  "benchmarkNotes": [
+    "本手册参考大型互联网公司常见员工手册结构：事前审批、平台预订、职级差标、例外补证、财务复核、廉洁合规和数据安全。",
+    "未找到可公开核验的字节跳动、阿里巴巴员工商旅内部手册全文；不得把网络流传口径当作两家公司官方制度。",
+    "本手册为项目虚拟企业内部政策，用于 mock 数据和规则验证演示；航司、机场、税务、汇率等外部事实仍以官方来源和 live API 为准。"
+  ],
+  "sourceIds": [
+    "src-company-travel-handbook-2026",
+    "src-mof-evoucher",
+    "src-chinatax-digital-invoice",
+    "src-invoice-verification",
+    "src-caac-eit",
+    "src-ftr-ets",
+    "src-stanford-docs",
+    "src-stanford-lodging",
+    "src-safe-rmb-mid",
+    "src-chinamoney-mid",
+    "src-boc-fx"
+  ],
+  "gradePolicy": [
+    {
+      "employeeLevel": "L1-L3",
+      "domesticFlightCabin": "经济舱",
+      "hotelTierMax": "中端及以下",
+      "approvalRequiredForUpgrade": "直属经理 + 差旅管理员；公务舱/头等舱需 VP"
+    },
+    {
+      "employeeLevel": "L4-L5",
+      "domesticFlightCabin": "经济舱",
+      "hotelTierMax": "中高端及以下",
+      "approvalRequiredForUpgrade": "部门负责人 + 差旅管理员；公务舱/头等舱需 VP"
+    },
+    {
+      "employeeLevel": "L6+",
+      "domesticFlightCabin": "经济舱为默认；公务需要业务必要性",
+      "hotelTierMax": "高端及以下",
+      "approvalRequiredForUpgrade": "VP 或授权审批人"
+    }
+  ],
+  "cityHotelCaps": {
+    "北京": 650,
+    "上海": 650,
+    "深圳": 600,
+    "广州": 550,
+    "杭州": 550,
+    "成都": 500,
+    "武汉": 450,
+    "西安": 450
+  },
+  "sections": [
+    {
+      "id": "handbook-purpose-scope",
+      "title": "适用范围与基本原则",
+      "policyText": "员工因客户拜访、项目交付、会议、培训、招聘或公司安排产生的出差，应遵循真实业务目的、事前审批、平台预订、成本合理、凭证完整和可追溯原则。任何差旅申请不得拆分、虚报、代报或绕开审批。",
+      "employeeResponsibilities": ["提交真实业务目的", "选择合规行程和酒店", "保存订单、发票、付款和沟通记录"],
+      "managerResponsibilities": ["确认业务必要性", "控制预算合理性", "对例外申请给出书面理由"],
+      "requiredDocuments": ["出差申请", "审批记录", "行程计划"],
+      "exceptions": ["紧急客户故障、航班异常、目的地临时管制可先出行后补审批，但须在 2 个工作日内补齐。"],
+      "sourceIds": ["src-company-travel-handbook-2026", "src-stanford-docs"],
+      "linkedRuleAtomIds": ["ra-handbook-approval-001"]
+    },
+    {
+      "id": "handbook-platform-booking",
+      "title": "预订渠道与平台外散订",
+      "policyText": "机票、酒店、火车和用车原则上通过公司指定 OA/商旅平台/TMC 预订。平台外散订只允许在协议酒店满房、系统故障、航班异常改签、临时延住、目的地管制或平台无合规库存时发生。",
+      "employeeResponsibilities": ["优先使用指定平台", "平台外预订前截图留痕", "提交比价和不可用证明"],
+      "managerResponsibilities": ["判断例外是否必要", "确认未规避审批或选择高价渠道"],
+      "requiredDocuments": ["平台不可用截图", "比价证明", "审批说明", "订单", "付款凭证", "发票", "沟通记录"],
+      "exceptions": ["紧急情况下可先预订，但不得选择明显超标或与业务无关的方案。"],
+      "sourceIds": ["src-company-travel-handbook-2026", "src-ftr-ets", "src-stanford-docs"],
+      "linkedRuleAtomIds": ["ra-handbook-platform-001", "ra-off-platform-001"]
+    },
+    {
+      "id": "handbook-flight",
+      "title": "机票舱位与退改签",
+      "policyText": "国内差旅默认经济舱。L1-L5 员工不得因字母舱位价格较高而直接认定为公务舱，也不得因经济舱内子舱位价差直接判违规升舱；必须先解析物理舱位。同一物理经济舱内因航班异常、库存变化或合理改签产生的价差可凭证报销。超级经济舱、公务舱、头等舱需升级审批。",
+      "employeeResponsibilities": ["保留电子客票行程单", "提交改签前后舱位和价差明细", "说明改签原因"],
+      "managerResponsibilities": ["确认是否同一物理舱位", "确认升级是否具备业务必要性"],
+      "requiredDocuments": ["电子客票行程单", "原票和新票", "改签费明细", "航司或平台舱位截图"],
+      "exceptions": ["红眼航班替代、伤病、陪同客户或连续飞行超过企业配置阈值时，可发起升级审批。"],
+      "sourceIds": ["src-company-travel-handbook-2026", "src-caac-eit", "src-cz-fare-2026", "src-hu-domestic-ticket-rules"],
+      "linkedRuleAtomIds": ["ra-handbook-flight-001", "ra-cabin-001", "ra-fare-001"]
+    },
+    {
+      "id": "handbook-hotel",
+      "title": "酒店等级、差标和例外",
+      "policyText": "酒店应按子品牌、城市、入住日期、协议价和价格合理性综合判断，不得仅凭集团名称判定为豪华酒店。城市差标按员工职级和目的地执行；展会、旺季、协议满房、航班异常延住可进入特殊申请。",
+      "employeeResponsibilities": ["优先选择协议酒店", "保留入住日期价格截图", "超标时提交原因和比价"],
+      "managerResponsibilities": ["确认住宿地点与业务目的相关", "审核超差标理由是否充分"],
+      "requiredDocuments": ["酒店订单", "住宿发票", "城市差标", "同城比价", "协议满房或展会证明"],
+      "exceptions": ["安全、合规、客户指定会场、航班异常延住可申请例外。"],
+      "sourceIds": ["src-company-travel-handbook-2026", "src-marriott-brand-2026", "src-hilton-brands", "src-stanford-lodging"],
+      "linkedRuleAtomIds": ["ra-handbook-hotel-001", "ra-hotel-001", "ra-hotel-exception-001"]
+    },
+    {
+      "id": "handbook-disruption",
+      "title": "航班异常与补救费用",
+      "policyText": "台风、天气、空管、流控或航司原因导致航班取消、延误、备降时，员工应优先通过航司或平台特殊处理通道办理。改签费、延住酒店、打车、no-show 损失可进入异常报销，但必须提交时间线和证据包。",
+      "employeeResponsibilities": ["下载航延/取消证明", "保留特殊处理公告", "记录改签和延住时间线"],
+      "managerResponsibilities": ["确认费用与航班异常直接相关", "确认是否存在可避免损失"],
+      "requiredDocuments": ["航班取消/延误证明", "航司特殊处理公告", "原机票和改签记录", "延住酒店订单与发票", "打车行程单与发票"],
+      "exceptions": ["自行升舱、绕路、非必要延住或无时间线证据需人工复核。"],
+      "sourceIds": ["src-company-travel-handbook-2026", "src-flight-normal-rule", "src-airchina-delay-certificate", "src-ceair-delay-certificate", "src-csair-delay-certificate"],
+      "linkedRuleAtomIds": ["ra-handbook-disruption-001", "ra-disruption-001", "ra-disruption-002"]
+    },
+    {
+      "id": "handbook-international-expense",
+      "title": "国际差旅、外币票据与汇率",
+      "policyText": "国际差旅应在出行前确认签证、保险、预算和外币报销口径。海外 receipt、invoice、tax invoice、信用卡账单和付款凭证应同时保存。外币换算按企业配置执行，不得由员工自行选择最有利汇率。",
+      "employeeResponsibilities": ["保留原币票据", "提交付款证明和信用卡账单", "说明业务目的和行程"],
+      "managerResponsibilities": ["确认境外行程必要性", "审核大额垫付和现金支出"],
+      "requiredDocuments": ["原币票据", "付款证明", "汇率来源", "业务目的", "行程证明", "签证或邀请函"],
+      "exceptions": ["缺少商户、日期、币种、税费或付款证明的大额票据必须人工复核。"],
+      "sourceIds": ["src-company-travel-handbook-2026", "src-chinatax-deduction-voucher", "src-safe-rmb-mid", "src-chinamoney-mid", "src-boc-fx"],
+      "linkedRuleAtomIds": ["ra-handbook-international-001", "ra-international-001"]
+    },
+    {
+      "id": "handbook-compliance",
+      "title": "票据、廉洁与数据安全",
+      "policyText": "员工不得虚构行程、重复报销、代开发票、拆分费用或接受供应商不当利益。涉及客户、供应商、员工身份信息和支付信息的材料，只能上传至公司批准系统，不得通过个人网盘或非授权聊天工具转发。",
+      "employeeResponsibilities": ["上传原始电子凭证", "对敏感信息做最小必要披露", "不得重复报销"],
+      "managerResponsibilities": ["复核异常票据和供应商关联风险", "发现疑似违规时升级财务与合规"],
+      "requiredDocuments": ["原始电子凭证", "发票查验结果", "订单", "付款证明", "审批记录"],
+      "exceptions": ["查验平台不可用时，应记录失败原因并进入人工复核。"],
+      "sourceIds": ["src-company-travel-handbook-2026", "src-mof-evoucher", "src-chinatax-digital-invoice", "src-invoice-verification"],
+      "linkedRuleAtomIds": ["ra-handbook-receipt-001", "ra-reimbursement-001"]
+    },
+    {
+      "id": "handbook-agent-quality",
+      "title": "知识库更新与智能客服验证",
+      "policyText": "任何差旅政策、航司公告、酒店品牌、票据材料或汇率口径更新后，必须生成知识补丁和客服 Agent 回归测试。测试覆盖误答、漏答和幻觉；未通过阻断项不得发布到员工问答或客服话术。",
+      "employeeResponsibilities": ["反馈客服答案错误或缺材料的案例", "提供真实工单和证据"],
+      "managerResponsibilities": ["确认高风险规则是否可发布", "审核知识补丁和测试结果"],
+      "requiredDocuments": ["来源链接", "规则 diff", "回归测试结果", "负责人确认记录"],
+      "exceptions": ["只有低风险文案修订可走快速发布；涉及报销结论的变更必须走发布闸门。"],
+      "sourceIds": ["src-company-travel-handbook-2026"],
+      "linkedRuleAtomIds": ["ra-handbook-agent-quality-001"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "lastReviewedAt": "2026-06-27",
+  "capabilities": [
+    {
+      "id": "detect_stale",
+      "title": "自动检测过期内容",
+      "description": "扫描 source_registry、ruleAtoms 和 evidenceCards 的 effectiveDate/expiryDate/retrievedAt，发现临时公告过期、来源过旧或 needsLiveApi 未满足时阻断自动发布。",
+      "outputs": ["stale_source", "expired_rule", "needs_live_api"]
+    },
+    {
+      "id": "detect_wrong",
+      "title": "自动检测错误口径",
+      "description": "对比旧知识库回答与结构化规则，识别把 M 舱误判公务舱、把万豪集团名误判豪华酒店、把天气原因费用误判航司承担等错误。",
+      "outputs": ["wrong_answer", "policy_conflict"]
+    },
+    {
+      "id": "detect_missing_evidence",
+      "title": "自动检测缺证据",
+      "description": "对每条高风险规则检查 sourceIds 是否可解析、是否存在官方来源、requiredDocuments 是否满足；缺官方来源时标 humanReviewRequired。",
+      "outputs": ["missing_source", "missing_official_source", "missing_required_documents"]
+    },
+    {
+      "id": "generate_agent_tests",
+      "title": "自动生成客服 Agent 回归测试",
+      "description": "从 RuleAtom 的 ruleText、exceptions 和 requiredDocuments 生成误答、漏答、幻觉三类测试问题，并关联发布闸门。",
+      "outputs": ["regression_tests", "release_blockers"]
+    }
+  ],
+  "sampleFindings": [
+    {
+      "id": "qf-001",
+      "type": "missing_official_source",
+      "severity": "high",
+      "target": "CZ/CA/MU/ZH complete RBD mapping",
+      "message": "国内航司完整 RBD 未从官方静态页面确认，不能自动通过。",
+      "sourceIds": ["src-cz-fare-2026", "src-ca-fare-candidate", "src-mu-fare-candidate", "src-zh-fare-candidate"]
+    },
+    {
+      "id": "qf-002",
+      "type": "needs_live_api",
+      "severity": "medium",
+      "target": "domestic fuel surcharge amount",
+      "message": "燃油附加费当前金额必须从出票报价或航司公告读取，静态知识库只保存核验原则。",
+      "sourceIds": ["src-caac-eit"]
+    },
+    {
+      "id": "qf-003",
+      "type": "expired_rule",
+      "severity": "high",
+      "target": "temporary typhoon special handling notice",
+      "message": "临时特殊处理公告只能作为字段模板；当前航班是否适用必须 live 查询。",
+      "sourceIds": ["src-airchina-typhoon-notice-sample"]
+    },
+    {
+      "id": "qf-004",
+      "type": "policy_template",
+      "severity": "medium",
+      "target": "off-platform booking reimbursement",
+      "message": "散订可报销场景属于企业内控制度，不是统一官方法规，需配置化。",
+      "sourceIds": ["src-ftr-ets", "src-stanford-docs"]
+    }
+  ]
+}
